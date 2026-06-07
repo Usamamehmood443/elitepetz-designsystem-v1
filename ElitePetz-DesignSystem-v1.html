@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ElitePetz Design System v1 — for review</title>
+<meta name="description" content="Visual identity, tokens, components, and patterns for the ElitePetz Certification Authority public-facing platform. For internal review.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* ── Institutional palette (90/10) ───────────────────────────── */
+    --text:           #1a1a1a;   /* primary text — near-black, not pure */
+    --text-muted:     #6b7280;   /* metadata, subtitles, captions */
+    --text-soft:      #9ca3af;   /* eyebrows, soft footer text */
+    --border:         #e5e7eb;   /* card outlines, section dividers */
+    --border-soft:    #f3f4f6;   /* faint internal dividers */
+    --bg:             #ffffff;   /* primary background */
+    --bg-soft:        #fafafa;   /* lightest band */
+    --bg-band:        #f9fafb;   /* quoted intro, callout backgrounds */
+
+    /* The single 10% accent */
+    --navy:           #0B2545;   /* deep navy — buttons, links, dividers */
+    --navy-hover:     #143A66;   /* hover/active states */
+    --navy-tint:      #EEF2F7;   /* faint navy wash for callouts */
+
+    /* Status pill palette (carried over from existing spec) */
+    --active-bg:    #E8F5E9; --active-fg:    #2E7D32;
+    --claimed-bg:   #FEF3C7; --claimed-fg:   #92400E;
+    --suspended-bg: #FFEDD5; --suspended-fg: #9A3412;
+    --revoked-bg:   #FEE2E2; --revoked-fg:   #991B1B;
+    --expired-bg:   #E0E7FF; --expired-fg:   #3730A3;
+
+    /* Typography stacks */
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono:  "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  /* ── Base ────────────────────────────────────────────────────────────── */
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 48px 80px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: var(--serif); font-weight: 600; color: var(--text); }
+
+  a { color: var(--navy); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .12s; }
+  a:hover { border-bottom-color: var(--navy); }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     MASTHEAD
+     The institutional "nameplate" — replaces a marketing hero.
+  ══════════════════════════════════════════════════════════════════════ */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--text);
+    margin-bottom: 28px;
+  }
+  .masthead .org {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .masthead .mark {
+    height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .masthead .mark img {
+    height: 100%;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+    display: block;
+  }
+  .masthead .wordmark {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+  }
+  .masthead .wordmark .sub {
+    display: block;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .masthead .topnav {
+    display: flex;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .masthead .topnav a {
+    color: inherit;
+    border-bottom: none;
+  }
+  .masthead .topnav a:hover { color: var(--navy); }
+  .masthead .topnav a.active { color: var(--navy); font-weight: 600; }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     COVER / TITLE BLOCK
+  ══════════════════════════════════════════════════════════════════════ */
+  .cover { margin-bottom: 40px; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+  .cover .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: 640px;
+  }
+
+  /* Publication metadata strip — only on documents that should read as citable */
+  .pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 16px 0;
+    margin: 24px 0 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .pub-meta .item .label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+  }
+  .pub-meta .item .value {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .pub-meta .item .value.mono { font-family: var(--mono); font-size: 12.5px; }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     EXECUTIVE SUMMARY (policy-document pattern)
+  ══════════════════════════════════════════════════════════════════════ */
+  .executive {
+    margin-top: 36px;
+    padding: 26px 30px;
+    background: var(--bg-band);
+    border-left: 3px solid var(--navy);
+    border-radius: 4px;
+  }
+  .executive .label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .executive p {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.65;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+  }
+  .executive p:last-child { margin-bottom: 0; }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+  ══════════════════════════════════════════════════════════════════════ */
+  .toc {
+    margin-top: 44px;
+    padding: 22px 26px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .toc .label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc;
+    display: flex;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-soft);
+    margin-right: 16px;
+    min-width: 24px;
+  }
+  .toc li a { color: var(--text); flex: 1; border-bottom: none; }
+  .toc li a:hover { color: var(--navy); }
+  .toc li .pageref {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     SECTION HEADINGS (numbered, policy-paper style)
+  ══════════════════════════════════════════════════════════════════════ */
+  .section { margin-top: 64px; }
+  .section .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-soft);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .section h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .section p {
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  /* Sub-heading "minor section" inside a section */
+  .minor-heading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-top: 28px;
+    margin-bottom: 12px;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     01 — COLOR SWATCHES
+  ══════════════════════════════════════════════════════════════════════ */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .swatch .chip {
+    width: 44px; height: 44px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .swatch .meta { flex: 1; min-width: 0; }
+  .swatch .name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .swatch .hex {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .swatch .use {
+    font-size: 11.5px;
+    color: var(--text-soft);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     02 — TYPE SPECIMEN
+  ══════════════════════════════════════════════════════════════════════ */
+  .type-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-soft);
+    align-items: baseline;
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-row .key {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.5;
+    padding-top: 4px;
+  }
+  .type-row .key .spec {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .specimen-display { font-family: var(--serif); font-size: 42px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+  .specimen-h1      { font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.2;  letter-spacing: -0.012em; }
+  .specimen-h2      { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+  .specimen-h3      { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .specimen-eyebrow { font-family: var(--sans);  font-size: 11px; font-weight: 600; letter-spacing: 0.20em; text-transform: uppercase; color: var(--text-soft); }
+  .specimen-lead    { font-family: var(--serif); font-size: 18px; font-weight: 400; font-style: italic; line-height: 1.55; color: var(--text-muted); }
+  .specimen-body    { font-family: var(--sans);  font-size: 15px; font-weight: 400; line-height: 1.7; }
+  .specimen-meta    { font-family: var(--sans);  font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .specimen-mono    { font-family: var(--mono);  font-size: 14px; font-weight: 500; letter-spacing: 0.01em; }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     03 — BUTTONS
+  ══════════════════════════════════════════════════════════════════════ */
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 22px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 12px 22px;
+    border-radius: 4px;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+    letter-spacing: 0.005em;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--navy-hover); border-color: var(--navy-hover); border-bottom: 1.5px solid var(--navy-hover); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+  .btn-secondary:hover { background: var(--navy-tint); border-bottom: 1.5px solid var(--navy); }
+  .btn-tertiary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-tertiary:hover { border-color: var(--text); background: var(--bg-band); border-bottom: 1.5px solid var(--text); }
+  .btn-text {
+    background: transparent;
+    color: var(--navy);
+    padding: 12px 6px;
+    border: none;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+  }
+  .btn-text:hover { border-bottom-color: var(--navy); }
+  .btn .arrow { display: inline-block; transition: transform .15s; }
+  .btn:hover .arrow { transform: translateX(2px); }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     04 — FORM ELEMENTS
+  ══════════════════════════════════════════════════════════════════════ */
+  .form-grid {
+    display: grid;
+    gap: 22px;
+    margin-top: 18px;
+  }
+  .field { display: block; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: 0.005em;
+  }
+  .field .help {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 11px 14px;
+    transition: border-color .12s, box-shadow .12s;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.08);
+  }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .field .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 4px 0;
+  }
+  .field .check-row input {
+    margin-top: 3px;
+    accent-color: var(--navy);
+    width: 15px; height: 15px;
+  }
+  .field .check-row span { font-size: 14px; color: var(--text); line-height: 1.5; }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     05 — STATUS PILLS
+  ══════════════════════════════════════════════════════════════════════ */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    font-family: var(--sans);
+  }
+  .pill::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .pill-active    { background: var(--active-bg);    color: var(--active-fg); }
+  .pill-claimed   { background: var(--claimed-bg);   color: var(--claimed-fg); }
+  .pill-suspended { background: var(--suspended-bg); color: var(--suspended-fg); }
+  .pill-revoked   { background: var(--revoked-bg);   color: var(--revoked-fg); }
+  .pill-expired   { background: var(--expired-bg);   color: var(--expired-fg); }
+
+  .pill-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     06 — CALLOUT BOXES
+  ══════════════════════════════════════════════════════════════════════ */
+  .callout {
+    margin-top: 18px;
+    padding: 18px 22px 18px 20px;
+    border-left: 3px solid;
+    background: var(--bg-band);
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .callout .label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .callout-note      { border-color: var(--navy);   background: var(--navy-tint); }
+  .callout-note .label      { color: var(--navy); }
+  .callout-important { border-color: #b45309; background: #FFFBEB; }
+  .callout-important .label { color: #92400E; }
+  .callout-warning   { border-color: #991B1B; background: #FEF2F2; }
+  .callout-warning .label   { color: #991B1B; }
+  .callout-definition{ border-color: var(--text-soft); background: var(--bg-band); }
+  .callout-definition .label { color: var(--text-soft); }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     07 — CARDS
+  ══════════════════════════════════════════════════════════════════════ */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 26px;
+    background: var(--bg);
+    transition: border-color .15s, box-shadow .15s;
+    margin-bottom: 14px;
+  }
+  .card:hover { border-color: #d1d5db; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+
+  /* Record card — used on Verify search results, Founding cohort, etc. */
+  .record-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 18px;
+  }
+  .record-card .id {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-soft);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .record-card .name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .record-card .breeder-meta {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .record-card .arrow-link {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+  }
+
+  /* Publication card */
+  .pub-card .pub-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .pub-card h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .pub-card .abstract {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .pub-card .pub-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .pub-card .pub-date {
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     08 — PAGE ANATOMY (breadcrumb, footer demonstration)
+  ══════════════════════════════════════════════════════════════════════ */
+  .breadcrumb {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    margin-top: 18px;
+  }
+  .breadcrumb a { color: var(--text-muted); border: none; }
+  .breadcrumb a:hover { color: var(--navy); }
+  .breadcrumb .sep { margin: 0 8px; color: var(--text-soft); }
+  .breadcrumb .current { color: var(--text); }
+
+  /* Page anatomy diagram */
+  .anatomy {
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    margin-top: 18px;
+  }
+  .anatomy .layer {
+    padding: 14px 16px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    background: var(--bg-band);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .anatomy .layer:last-child { margin-bottom: 0; }
+  .anatomy .layer strong {
+    color: var(--text);
+    font-weight: 600;
+    font-family: var(--sans);
+  }
+  .anatomy .layer .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-soft);
+  }
+
+  /* Footer demonstration */
+  .demo-footer {
+    margin-top: 22px;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .demo-footer .col-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+  .demo-footer ul { list-style: none; }
+  .demo-footer li {
+    font-size: 13px;
+    line-height: 2;
+  }
+  .demo-footer li a { color: var(--text-muted); border: none; }
+  .demo-footer li a:hover { color: var(--navy); }
+  .demo-footer .org-block .name {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .demo-footer .org-block .desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .demo-footer .legal {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border-soft);
+    margin-top: 22px;
+    padding-top: 18px;
+    font-size: 11.5px;
+    color: var(--text-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     09 — ICONOGRAPHY
+  ══════════════════════════════════════════════════════════════════════ */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+  }
+  .icon-cell svg {
+    width: 22px; height: 22px;
+    color: var(--text);
+    stroke-width: 1.5;
+  }
+  .icon-cell .name {
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     CLOSING / DOC FOOTER
+  ══════════════════════════════════════════════════════════════════════ */
+  .doc-footer {
+    margin-top: 80px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* small responsive ─────────────────────────────────────────────────── */
+  @media (max-width: 720px) {
+    body { padding: 24px 22px 60px; }
+    .masthead { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .masthead .topnav { flex-wrap: wrap; }
+    .cover h1 { font-size: 32px; }
+    .swatches { grid-template-columns: 1fr; }
+    .demo-footer { grid-template-columns: 1fr 1fr; }
+    .icon-grid { grid-template-columns: repeat(4, 1fr); }
+    .type-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MASTHEAD (sample — to be carried across every public page)
+══════════════════════════════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="org">
+    <div class="mark" aria-hidden="true">
+      <img src="https://static.wixstatic.com/media/21cbee_7dd4a3f1f905435a82f61e384fa55a34~mv2.png" alt="" />
+    </div>
+    <div class="wordmark">
+      ElitePetz
+      <span class="sub">Certification Authority</span>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Primary">
+    <a href="#" class="active">Home</a>
+    <a href="#">About</a>
+    <a href="#">Certification</a>
+    <a href="#">Registry</a>
+    <a href="#">Research</a>
+    <a href="#">Governance</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════════════════════════ -->
+<section class="cover">
+  <p class="eyebrow">Design System &middot; v1.0 &middot; For Review</p>
+  <h1>ElitePetz Visual Identity &amp; Component System</h1>
+  <p class="subtitle">
+    Tokens, components, and patterns establishing a consistent institutional appearance
+    across the public-facing platform — modeled on the Verification Problem whitepaper
+    as the design benchmark.
+  </p>
+
+  <div class="pub-meta">
+    <div class="item">
+      <span class="label">Document</span>
+      <span class="value">Design System &amp; Style Guide</span>
+    </div>
+    <div class="item">
+      <span class="label">Version</span>
+      <span class="value mono">v1.0</span>
+    </div>
+    <div class="item">
+      <span class="label">Issued</span>
+      <span class="value">June 2026</span>
+    </div>
+    <div class="item">
+      <span class="label">Status</span>
+      <span class="value">Draft — pending review</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     EXECUTIVE SUMMARY
+══════════════════════════════════════════════════════════════════ -->
+<section class="executive">
+  <p class="label">Executive Summary</p>
+  <p>
+    The ElitePetz public platform is positioned as the visible face of a certification
+    authority, not a commercial product. This document defines the visual primitives
+    — colour, typography, spacing, components, and page patterns — that allow every
+    public page to read with the same institutional weight as the Verification Problem
+    whitepaper.
+  </p>
+  <p>
+    The system follows a 90&thinsp;/&thinsp;10 colour discipline: predominantly black
+    text on white, with a single Deep Navy accent reserved for actionable and structural
+    elements. Headings are set in Source Serif 4 to evoke policy publications;
+    body copy is set in Inter for clarity; certification identifiers and metadata are
+    set in JetBrains Mono. The system is intentionally restrained — its credibility
+    is built through hierarchy and whitespace rather than decoration.
+  </p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+══════════════════════════════════════════════════════════════════ -->
+<nav class="toc" aria-label="Contents">
+  <p class="label">Contents</p>
+  <ol>
+    <li><a href="#s01">Colour System</a><span class="pageref">Foundation</span></li>
+    <li><a href="#s02">Typography</a><span class="pageref">Foundation</span></li>
+    <li><a href="#s03">Buttons &amp; Links</a><span class="pageref">Component</span></li>
+    <li><a href="#s04">Form Elements</a><span class="pageref">Component</span></li>
+    <li><a href="#s05">Status Pills</a><span class="pageref">Component</span></li>
+    <li><a href="#s06">Callout Boxes</a><span class="pageref">Component</span></li>
+    <li><a href="#s07">Cards</a><span class="pageref">Component</span></li>
+    <li><a href="#s08">Page Anatomy</a><span class="pageref">Pattern</span></li>
+    <li><a href="#s09">Iconography</a><span class="pageref">Foundation</span></li>
+    <li><a href="#s10">Application to Priority Pages</a><span class="pageref">Guidance</span></li>
+  </ol>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     01 — COLOUR
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s01">
+  <span class="num">01</span>
+  <h2>Colour System</h2>
+  <p>
+    The palette is intentionally narrow. Ninety percent of the interface is rendered in
+    near-black on white. Deep Navy is the only chromatic accent and is reserved for
+    actionable elements (links, primary buttons), structural emphasis (active navigation
+    state, section accents), and the executive-summary block. Status pills retain their
+    semantic colours, applied only to certification state.
+  </p>
+
+  <p class="minor-heading">Primary tokens</p>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="chip" style="background:#1a1a1a"></div>
+      <div class="meta">
+        <div class="name">Text — Primary</div>
+        <div class="hex">#1A1A1A</div>
+        <div class="use">Body copy, headings, navigation</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#ffffff"></div>
+      <div class="meta">
+        <div class="name">Background — Page</div>
+        <div class="hex">#FFFFFF</div>
+        <div class="use">Primary canvas</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#0B2545"></div>
+      <div class="meta">
+        <div class="name">Accent — Deep Navy</div>
+        <div class="hex">#0B2545</div>
+        <div class="use">Links, primary buttons, accent divider</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#143A66"></div>
+      <div class="meta">
+        <div class="name">Accent — Hover</div>
+        <div class="hex">#143A66</div>
+        <div class="use">Hover &amp; active states only</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#EEF2F7"></div>
+      <div class="meta">
+        <div class="name">Accent — Tint</div>
+        <div class="hex">#EEF2F7</div>
+        <div class="use">Note callouts, faint navy wash</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#f9fafb;border-color:#e5e7eb"></div>
+      <div class="meta">
+        <div class="name">Surface — Band</div>
+        <div class="hex">#F9FAFB</div>
+        <div class="use">Executive summary, quoted intro</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="minor-heading">Supporting greys</p>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="chip" style="background:#6b7280"></div>
+      <div class="meta">
+        <div class="name">Text — Muted</div>
+        <div class="hex">#6B7280</div>
+        <div class="use">Subtitles, captions, metadata values</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#9ca3af"></div>
+      <div class="meta">
+        <div class="name">Text — Soft</div>
+        <div class="hex">#9CA3AF</div>
+        <div class="use">Eyebrows, footer copy, divider labels</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#e5e7eb"></div>
+      <div class="meta">
+        <div class="name">Border — Default</div>
+        <div class="hex">#E5E7EB</div>
+        <div class="use">Card outlines, section dividers</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#f3f4f6"></div>
+      <div class="meta">
+        <div class="name">Border — Soft</div>
+        <div class="hex">#F3F4F6</div>
+        <div class="use">Internal table rows, faint dividers</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="minor-heading">Status semantics (certification state only)</p>
+  <div class="pill-stack">
+    <span class="pill pill-active">ElitePetz Certified</span>
+    <span class="pill pill-claimed">Invited for Certification</span>
+    <span class="pill pill-suspended">Suspended</span>
+    <span class="pill pill-revoked">Revoked</span>
+    <span class="pill pill-expired">Expired</span>
+  </div>
+  <div class="callout callout-definition" style="margin-top:18px;">
+    <div class="label">Discipline</div>
+    Status colours are <strong>semantic</strong>, not decorative. They appear only on
+    certification-state pills, on the Verify result panel, and within the registry table.
+    They are never used for buttons, links, badges of authorship, or general highlighting.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     02 — TYPOGRAPHY
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s02">
+  <span class="num">02</span>
+  <h2>Typography</h2>
+  <p>
+    Three families: a publication serif for headings, a workhorse sans for body text, and
+    a monospace for certification identifiers and structural metadata. The combination
+    references how policy bodies and research publishers typeset official documents.
+  </p>
+
+  <p class="minor-heading">Families</p>
+  <div class="type-row">
+    <div class="key">Serif<span class="spec">Source Serif 4<br/>Display + Headings</span></div>
+    <div class="specimen-h2">The Verification Problem in Companion Animal Breeding</div>
+  </div>
+  <div class="type-row">
+    <div class="key">Sans<span class="spec">Inter<br/>Body + UI</span></div>
+    <div class="specimen-body">
+      ElitePetz operates a public certification registry that records the compliance
+      standing of companion animal breeding entities. Every status change is logged in a
+      public history that anyone can inspect.
+    </div>
+  </div>
+  <div class="type-row">
+    <div class="key">Mono<span class="spec">JetBrains Mono<br/>Identifiers</span></div>
+    <div class="specimen-mono">EP-CERT-2026-0021-BXN &middot; Issued 14 May 2026 &middot; v1.0</div>
+  </div>
+
+  <p class="minor-heading">Scale</p>
+
+  <div class="type-row">
+    <div class="key">Display<span class="spec">42 / 1.15</span></div>
+    <div class="specimen-display">A public verification authority.</div>
+  </div>
+  <div class="type-row">
+    <div class="key">H1 — Page<span class="spec">32 / 1.20</span></div>
+    <div class="specimen-h1">Apply for Certification</div>
+  </div>
+  <div class="type-row">
+    <div class="key">H2 — Section<span class="spec">24–28 / 1.25</span></div>
+    <div class="specimen-h2">Standards Framework</div>
+  </div>
+  <div class="type-row">
+    <div class="key">H3 — Subsection<span class="spec">18 / 1.30</span></div>
+    <div class="specimen-h3">Suspension grounds and review procedure</div>
+  </div>
+  <div class="type-row">
+    <div class="key">Eyebrow<span class="spec">11 / 0.20em tracking, uppercase</span></div>
+    <div class="specimen-eyebrow">Research Publication No. 001</div>
+  </div>
+  <div class="type-row">
+    <div class="key">Lead<span class="spec">18 italic / 1.55</span></div>
+    <div class="specimen-lead">
+      ElitePetz is not a substitute for veterinary advice, government licensing, or
+      independent due diligence.
+    </div>
+  </div>
+  <div class="type-row">
+    <div class="key">Body<span class="spec">15 / 1.70</span></div>
+    <div class="specimen-body">
+      Certification is not an endorsement. It is a documented status recorded within a
+      defined certification framework. Suspended, revoked, and expired certifications
+      remain publicly visible with clear labels — transparency is preserved across the
+      full record, not only the favourable portion of it.
+    </div>
+  </div>
+  <div class="type-row">
+    <div class="key">Meta<span class="spec">13 / 1.50</span></div>
+    <div class="specimen-meta">Published 14 May 2026 &middot; Reviewed quarterly</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     03 — BUTTONS &amp; LINKS
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s03">
+  <span class="num">03</span>
+  <h2>Buttons &amp; Links</h2>
+  <p>
+    Buttons are functional and restrained. The primary button is the only filled element
+    on a page and signals the single most important action; the secondary outline is
+    used for parallel choices; the tertiary is used in dense tables or admin contexts.
+  </p>
+
+  <p class="minor-heading">Primary action</p>
+  <div class="button-row">
+    <a href="#" class="btn btn-primary">Apply for Certification</a>
+    <a href="#" class="btn btn-primary">Verify a Certification <span class="arrow">→</span></a>
+  </div>
+
+  <p class="minor-heading">Secondary action</p>
+  <div class="button-row">
+    <a href="#" class="btn btn-secondary">Download PDF</a>
+    <a href="#" class="btn btn-secondary">View Full Registry</a>
+  </div>
+
+  <p class="minor-heading">Tertiary action</p>
+  <div class="button-row">
+    <a href="#" class="btn btn-tertiary">Cancel</a>
+    <a href="#" class="btn btn-tertiary">Reset filters</a>
+  </div>
+
+  <p class="minor-heading">Inline link</p>
+  <p>
+    Inline links — for example,
+    <a href="#">the Verification Problem whitepaper</a> — are rendered in Deep Navy with
+    a subtle underline appearing on hover, consistent with policy-publication
+    conventions.
+  </p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     04 — FORMS
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s04">
+  <span class="num">04</span>
+  <h2>Form Elements</h2>
+  <p>
+    Forms are the only public surface where ElitePetz collects information — applications,
+    verification inquiries, complaint &amp; evidence submissions. They follow a labelled,
+    spacious vertical layout with explicit help text. Required fields are marked
+    inline; consent language is set as full prose rather than fine print.
+  </p>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="legal-name">Legal name of breeding entity <span style="color:var(--text-soft);font-weight:400;">required</span></label>
+      <input type="text" id="legal-name" placeholder="e.g. Northwind Companion Animals, LLC">
+      <span class="help">The legal name as registered with the relevant licensing authority. This name appears on the public registry record once certified.</span>
+    </div>
+
+    <div class="field">
+      <label for="ein">Contact email</label>
+      <input type="email" id="ein" placeholder="contact@example.com">
+      <span class="help">Used for application correspondence and, if approved, the assets-issuance email.</span>
+    </div>
+
+    <div class="field">
+      <label for="species">Species under primary programme</label>
+      <select id="species">
+        <option>Select species…</option>
+        <option>Canine</option>
+        <option>Feline</option>
+        <option>Both</option>
+        <option>Other (specify)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="statement">Statement of standards compliance</label>
+      <textarea id="statement" placeholder="Describe how your programme meets the ElitePetz standards framework…"></textarea>
+      <span class="help">Detailed responses are encouraged. The application is reviewed by the certification committee, not scored algorithmically.</span>
+    </div>
+
+    <div class="field">
+      <div class="check-row">
+        <input type="checkbox" id="ack">
+        <span>
+          I acknowledge that this application will be reviewed under the ElitePetz
+          Standards Framework and that the Certification Authority may publish, suspend,
+          revoke, or expire the resulting record in accordance with the Status History
+          Disclosure policy.
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <a href="#" class="btn btn-primary">Submit application</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     05 — STATUS PILLS
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s05">
+  <span class="num">05</span>
+  <h2>Status Pills</h2>
+  <p>
+    Pills communicate certification state — and only certification state. The five
+    permitted states correspond to the lifecycle; they appear on the Verify page, the
+    Registry, the Founding Certified Breeders cohort page, and within record cards.
+    Pills are never used for editorial highlighting, "new" badges, or marketing emphasis.
+  </p>
+
+  <div class="pill-stack">
+    <span class="pill pill-active">ElitePetz Certified</span>
+    <span class="pill pill-claimed">Invited for Certification</span>
+    <span class="pill pill-suspended">Suspended</span>
+    <span class="pill pill-revoked">Revoked</span>
+    <span class="pill pill-expired">Expired</span>
+  </div>
+
+  <div class="callout callout-note">
+    <div class="label">Transparency rule</div>
+    Suspended, revoked, and expired certifications remain publicly visible on the
+    Verify page and in the Registry with clear status labels. Hiding terminated
+    records would weaken trust more than the terminations themselves.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     06 — CALLOUTS
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s06">
+  <span class="num">06</span>
+  <h2>Callout Boxes</h2>
+  <p>
+    Four callout types are defined: <em>Note</em> for procedural emphasis; <em>Important</em>
+    for content the visitor must read carefully; <em>Warning</em> for content with legal
+    or safety implications; and <em>Definition</em> for terminology blocks within policy
+    pages. Callouts are used sparingly — at most one per visible viewport.
+  </p>
+
+  <div class="callout callout-note">
+    <div class="label">Note</div>
+    Status changes — including suspensions and revocations — are logged in a public
+    history accessible from any record page.
+  </div>
+
+  <div class="callout callout-important">
+    <div class="label">Important</div>
+    Certification is an institutional record, not an endorsement. It does not constitute
+    veterinary advice and does not substitute for buyer due diligence prior to acquiring
+    a companion animal.
+  </div>
+
+  <div class="callout callout-warning">
+    <div class="label">Warning — revoked status</div>
+    A revoked certification is terminal. The record remains publicly visible to preserve
+    the integrity of the registry, but no further status transitions are possible.
+  </div>
+
+  <div class="callout callout-definition">
+    <div class="label">Definition — verification gap</div>
+    A verification gap exists when a claim can be displayed but cannot be easily validated
+    by an independent member of the public.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     07 — CARDS
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s07">
+  <span class="num">07</span>
+  <h2>Cards</h2>
+  <p>
+    Two card patterns are defined: the <em>record card</em>, used for any item that
+    references a certification record (Verify results, Founding cohort listing,
+    registry index); and the <em>publication card</em>, used for whitepapers, policy
+    briefs, and transparency reports on the Research &amp; Publications page.
+  </p>
+
+  <p class="minor-heading">Record card</p>
+  <div class="card record-card">
+    <div>
+      <div class="id">EP-CERT-2026-0021-BXN</div>
+      <div class="name">Northwind Companion Animals</div>
+      <div class="breeder-meta">Canine programme · Founding cohort · Effective 14 May 2026</div>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+      <span class="pill pill-active">ElitePetz Certified</span>
+      <a href="#" class="arrow-link">View record →</a>
+    </div>
+  </div>
+
+  <div class="card record-card">
+    <div>
+      <div class="id">EP-CERT-2025-0008-AQL</div>
+      <div class="name">Greypoint Kennels</div>
+      <div class="breeder-meta">Canine programme · Effective 02 March 2025 · Suspended 18 May 2026</div>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+      <span class="pill pill-suspended">Suspended</span>
+      <a href="#" class="arrow-link">View record →</a>
+    </div>
+  </div>
+
+  <p class="minor-heading">Publication card</p>
+  <div class="card pub-card">
+    <div class="pub-num">Research Publication No. 001 · v1.0</div>
+    <h4>The Verification Problem in Companion Animal Breeding</h4>
+    <p class="abstract">
+      A structural analysis of why "certified breeder" claims cannot currently be
+      independently verified by prospective buyers, and the conditions under which a
+      public registry can close that gap without overreaching its institutional scope.
+    </p>
+    <div class="pub-foot">
+      <span class="pub-date">Published June 2026</span>
+      <a href="#" class="btn btn-secondary">Read publication →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     08 — PAGE ANATOMY
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s08">
+  <span class="num">08</span>
+  <h2>Page Anatomy</h2>
+  <p>
+    Every public page is composed from the same six layers. The presence of layers&nbsp;3
+    (publication metadata) and 5 (table of contents) depends on document type — the
+    Home and Contact pages omit both; policy and publication pages typically include
+    both.
+  </p>
+
+  <div class="anatomy">
+    <div class="layer"><span><strong>1.&nbsp; Masthead</strong> — Organisation identification, primary navigation, active-state marker.</span><span class="tag">all pages</span></div>
+    <div class="layer"><span><strong>2.&nbsp; Breadcrumb</strong> — Hierarchical position within the site (Home › Section › Page).</span><span class="tag">all interior pages</span></div>
+    <div class="layer"><span><strong>3.&nbsp; Title block + publication metadata</strong> — Eyebrow, title, subtitle, optional version &amp; date.</span><span class="tag">document-type pages</span></div>
+    <div class="layer"><span><strong>4.&nbsp; Executive summary or intro band</strong> — Quoted opening paragraph setting institutional context.</span><span class="tag">long-form pages</span></div>
+    <div class="layer"><span><strong>5.&nbsp; Table of contents</strong> — Numbered navigation for documents with more than three sections.</span><span class="tag">policy pages</span></div>
+    <div class="layer"><span><strong>6.&nbsp; Numbered sections</strong> — Section number, heading, body. One concept per section.</span><span class="tag">all content pages</span></div>
+    <div class="layer"><span><strong>7.&nbsp; Footer</strong> — Full governance, legal, and contact navigation. Identical site-wide.</span><span class="tag">all pages</span></div>
+  </div>
+
+  <p class="minor-heading">Breadcrumb pattern</p>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="#">Home</a><span class="sep">›</span>
+    <a href="#">Certification</a><span class="sep">›</span>
+    <span class="current">Apply for Certification</span>
+  </nav>
+
+  <p class="minor-heading">Footer pattern</p>
+  <footer class="demo-footer">
+    <div class="org-block">
+      <div class="name">ElitePetz Certification Authority</div>
+      <div class="desc">
+        An independent public registry of companion animal breeders. ElitePetz is not a
+        marketplace, kennel club, or government licensing body, and does not provide
+        veterinary advice.
+      </div>
+    </div>
+    <div>
+      <div class="col-title">Certification</div>
+      <ul>
+        <li><a href="#">How certification works</a></li>
+        <li><a href="#">Apply</a></li>
+        <li><a href="#">Verify</a></li>
+        <li><a href="#">Founding cohort</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">Governance</div>
+      <ul>
+        <li><a href="#">Standards framework</a></li>
+        <li><a href="#">Code of ethics</a></li>
+        <li><a href="#">Decision-making authority</a></li>
+        <li><a href="#">Reporting concerns</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">Resources</div>
+      <ul>
+        <li><a href="#">Research &amp; publications</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Verification guidance</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Elite Petz LLC. All rights reserved.</span>
+      <span>
+        <a href="#">Privacy</a> &middot;
+        <a href="#">Terms of use</a> &middot;
+        <a href="#">Cookie notice</a>
+      </span>
+    </div>
+  </footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     09 — ICONOGRAPHY
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s09">
+  <span class="num">09</span>
+  <h2>Iconography</h2>
+  <p>
+    A single line-icon family is used across the platform — outline style, 1.5px stroke,
+    rendered in the primary text colour. Icons are used as small affordances within
+    cards and tables, never as decorative elements at large sizes. Recommended sets:
+    Lucide (open source) or Phosphor Regular (open source).
+  </p>
+
+  <div class="icon-grid">
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 5 V12 C20 17 16 21 12 22 C8 21 4 17 4 12 V5 Z"/></svg>
+      <span class="name">shield</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L20 7"/></svg>
+      <span class="name">check</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
+      <span class="name">search</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 H14 L18 7 V21 H6 Z"/><path d="M14 3 V7 H18"/></svg>
+      <span class="name">document</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6 L12 13 L21 6"/></svg>
+      <span class="name">mail</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 V13"/><path d="M7 8 L12 3 L17 8"/><path d="M4 17 V20 H20 V17"/></svg>
+      <span class="name">upload</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8 V12 L15 14"/></svg>
+      <span class="name">clock</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="0.5" fill="currentColor"/><path d="M12 13 V17"/></svg>
+      <span class="name">info</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L21 20 H3 Z"/><path d="M12 10 V14"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>
+      <span class="name">alert</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 H20 V10"/><path d="M20 4 L11 13"/><path d="M20 14 V20 H4 V4 H10"/></svg>
+      <span class="name">external</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="1"/><path d="M4 10 H20"/><path d="M8 4 V8"/><path d="M16 4 V8"/></svg>
+      <span class="name">calendar</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V16"/><path d="M7 11 L12 16 L17 11"/><path d="M4 20 H20"/></svg>
+      <span class="name">download</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     10 — APPLICATION TO PRIORITY PAGES
+══════════════════════════════════════════════════════════════════ -->
+<section class="section" id="s10">
+  <span class="num">10</span>
+  <h2>Application to Priority Pages</h2>
+  <p>
+    The six pages identified for redesign each compose the components above in a
+    distinct configuration. The following summarises how each will use the system —
+    individual page mockups will follow in this document series.
+  </p>
+
+  <h3>Home</h3>
+  <p>
+    Replaces the marketing hero with an <em>institutional self-identification block</em>
+    — eyebrow, organisational title, single-line mission statement, and two parallel
+    secondary buttons (Apply, Verify). Body uses numbered sections (01 The Authority,
+    02 The Certification Lifecycle, 03 The Public Registry, 04 Standards &amp; Governance,
+    05 Independence). The whitepaper is cited inline. No marketing imagery; no
+    superlatives.
+  </p>
+
+  <h3>Apply for Certification</h3>
+  <p>
+    Application page renders as a procedural document: eyebrow ("Certification
+    Application — Form CA-01"), title, intro band describing the review process,
+    numbered application sections matching the standards framework, the form built
+    from §04 components, and a closing acknowledgement block. Submitting opens a
+    confirmation page styled identically to the policy pages.
+  </p>
+
+  <h3>Verify Certification</h3>
+  <p>
+    Lookup-first layout: large search field, "Enter a certification identifier"
+    instructions, and below it a results panel using the record card pattern (§07)
+    with the appropriate status pill (§05). Status history table appears below the
+    record, with the relevant transparency notice (§06 — Note callout) repeated above.
+  </p>
+
+  <h3>Founding Certified Breeders</h3>
+  <p>
+    Already largely aligned; this page receives the colour migration (forest green →
+    Deep Navy), typography update (Source Serif headings), and footer normalisation.
+    The cohort counter pattern is retained.
+  </p>
+
+  <h3>Contact</h3>
+  <p>
+    Two-form layout with a clear procedural distinction: <em>General Inquiry</em>
+    (top, simpler) and <em>Complaint &amp; Evidence Submission</em> (below, longer,
+    preceded by a Definition callout explaining the formal-complaint procedure). Both
+    forms use §04 components; submission triggers a styled acknowledgement page.
+  </p>
+
+  <h3>Verification Guidance</h3>
+  <p>
+    Treated as a short policy document: full publication metadata strip, executive
+    summary, table of contents, numbered sections covering how to verify a record,
+    how to interpret each status, and what verification cannot establish. Closes with
+    an "About the ElitePetz Certification Authority" block matching the whitepaper.
+  </p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     DOC FOOTER
+══════════════════════════════════════════════════════════════════ -->
+<footer class="doc-footer">
+  <span>ElitePetz Design System &middot; v1.0 &middot; June 2026</span>
+  <span>For internal review &middot; <a href="#" style="color:var(--text-soft);border:none;">comments &amp; revisions</a></span>
+</footer>
+
+</body>
+</html>
